@@ -3,6 +3,7 @@ package org.example.Pattern;
 // Importing necessary classes from the Spoon library and other utility classes.
 import org.example.Util.ModelUtil;
 import spoon.reflect.CtModel;
+import spoon.reflect.code.CtIf;
 import spoon.reflect.declaration.CtMethod;
 import spoon.reflect.visitor.filter.TypeFilter;
 
@@ -31,5 +32,22 @@ public class AlwaysTrue extends AbstractPattern {
     @Override
     public void process() {
         //TODO
+        // Get all the if blocks (CtIf) in the CtModel.
+        List<CtIf> ifBlocks = model.getElements(new TypeFilter<>(CtIf.class));
+
+        // Iterate through each if block found.
+        for (CtIf ifBlock : ifBlocks) {
+            // Check if the condition of the if block is always true (i.e., "true").
+            if (ifBlock.getCondition().toString().equals("true")) {
+                // If the condition is always true, add it to the 'elements' list.
+                elements.add(new elementSchema(
+                        logMessage,                         // Message indicating the issue.
+                        ifBlock.getPosition().getFile().getName(), // File name where the always true condition is located.
+                        ifBlock.getPosition().getLine(),          // Start line of the if block.
+                        ifBlock.getPosition().getEndLine(),      // End line of the if block.
+                        ifBlock.toString()                       // String representation of the if block (or relevant code).
+                ));
+            }
+        }
     }
 }
