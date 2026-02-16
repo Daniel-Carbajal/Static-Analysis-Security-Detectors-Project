@@ -34,7 +34,7 @@ public class Main {
         final EmptyCatch rule1 = new EmptyCatch(model);
         final EmptyMethod rule2 = new EmptyMethod(model);
         final AlwaysTrue rule3 = new AlwaysTrue(model);
-        //final FileNotClosed rule4 = new FileNotClosed(model);
+        final FileNotClosed rule4 = new FileNotClosed(model);
         final DivisionByZero rule5 = new DivisionByZero(model);
         final IncorrectStringComparison rule6 = new IncorrectStringComparison(model);
 
@@ -43,7 +43,7 @@ public class Main {
         model.addRuleToAnalyze(rule1);
         model.addRuleToAnalyze(rule2);
         model.addRuleToAnalyze(rule3);
-        //model.addRuleToAnalyze(rule4);
+        model.addRuleToAnalyze(rule4);
         model.addRuleToAnalyze(rule5);
         model.addRuleToAnalyze(rule6);
 
