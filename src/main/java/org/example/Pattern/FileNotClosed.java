@@ -50,7 +50,7 @@ public class FileNotClosed extends AbstractPattern {
         // Iterate through each try block found
         for(CtTry t : tryBlocks){
             // Get all constructor calls
-            List<CtConstructorCall> constructors =  t.getBody().getElements(new TypeFilter<>(CtConstructorCall.class));
+            List<CtConstructorCall<?>> constructors =  t.getBody().getElements(new TypeFilter<>(CtConstructorCall.class));
 
             // Get all constructor types as a string list
             List<String> constructorTypes = constructors.stream().map(CtConstructorCall::getType)
@@ -62,11 +62,11 @@ public class FileNotClosed extends AbstractPattern {
                 boolean isTryWithResources = (t instanceof CtTryWithResource) && !((CtTryWithResource) t).getResources().isEmpty();
 
                 // is the opened file closed
-                List<CtInvocation> methods = t.getBody().getElements(new TypeFilter<>(CtInvocation.class));
+                List<CtInvocation<?>> methods = t.getBody().getElements(new TypeFilter<>(CtInvocation.class));
                 boolean isClosed = false;
 
                 // Is there a close statement
-                for(CtInvocation m : methods){
+                for(CtInvocation<?> m : methods){
                     if(m.getExecutable().getSimpleName().equals("close")){
                         isClosed = true;
                     }

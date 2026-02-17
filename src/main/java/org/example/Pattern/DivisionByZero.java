@@ -35,10 +35,10 @@ public class DivisionByZero extends AbstractPattern {
     public void process() {
         //TODO
         // Get all the division operations (CtBinaryOperator) in the CtModel.
-        List<CtBinaryOperator> divisions = model.getElements(new TypeFilter<>(CtBinaryOperator.class));
+        List<CtBinaryOperator<?>> divisions = model.getElements(new TypeFilter<>(CtBinaryOperator.class));
 
         // Iterate through each division operation found
-        for (CtBinaryOperator d : divisions){
+        for (CtBinaryOperator<?> d : divisions){
             // Check if the operator is a division
             if(d.getKind() == BinaryOperatorKind.DIV){
                 // Check if the right-hand operand is zero
@@ -66,8 +66,8 @@ public class DivisionByZero extends AbstractPattern {
 
         // Variable zero case
         if(expression instanceof CtVariableRead<?> var){
-            CtVariableReference r = var.getVariable();
-            CtVariable decl = r.getDeclaration();
+            CtVariableReference<?> r = var.getVariable();
+            CtVariable<?> decl = r.getDeclaration();
 
             if(decl != null && decl.getDefaultExpression() instanceof CtLiteral<?> lit){
                 return "0".equals(lit.getValue().toString());

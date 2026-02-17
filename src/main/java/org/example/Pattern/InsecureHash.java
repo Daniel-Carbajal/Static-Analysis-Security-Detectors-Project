@@ -10,8 +10,7 @@ import spoon.reflect.visitor.filter.TypeFilter;
 import java.util.List;
 
 /**
- * A custom static analysis rule that checks for hard coded plaintext string literal password assignment
- * Goal: Expose hardcoded credential vulnerabilities in variables named like password/secret/key/token.
+ * A custom static analysis rule that checks for use of cracked/insecure hash algorithms
  */
 public class InsecureHash extends AbstractPattern{
     // Log message that will be used for the Insecure Hash Algorithms
@@ -40,7 +39,7 @@ public class InsecureHash extends AbstractPattern{
                 // Get the methods argument (hashing algorithm)
                 var args = i.getArguments();
                 if(args.isEmpty() || args == null) continue;
-                CtExpression<?> first = args.get(0);
+                CtExpression<?> first = args.getFirst();
 
                 // Check if arg is a String Literal of a bad hash alg
                 if(first instanceof CtLiteral<?>){
