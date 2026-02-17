@@ -3,6 +3,7 @@ package org.example.Pattern;
 // Importing necessary classes from the Spoon library and other utility classes.
 import org.example.Util.ModelUtil;
 import spoon.reflect.CtModel;
+import spoon.reflect.code.CtBlock;
 import spoon.reflect.code.CtCatch;
 import spoon.reflect.declaration.CtMethod;
 import spoon.reflect.visitor.filter.TypeFilter;
@@ -36,8 +37,11 @@ public class EmptyMethod extends AbstractPattern {
 
         // Iterate through each method block found.
         for (CtMethod m : methods) {
+            CtBlock<?> body = m.getBody();
+            if (body == null){continue;} // Crashes on WebGoat is body is null w/out
+
             // Check if the method block body is empty (no statements inside).
-            if (m.getBody().getStatements().isEmpty()) {
+            if (body.getStatements().isEmpty()) {
                 // If empty, add it to the 'elements' list.
                 elements.add(new elementSchema(
                         logMessage,                         // Message indicating the issue.

@@ -31,18 +31,20 @@ public class InsecureHash extends AbstractPattern{
     @Override
     public void process() {
         // Get all invocations
-        List<CtInvocation> invocations = model.getElements(new TypeFilter<>(CtInvocation.class));
+        List<CtInvocation<?>> invocations = model.getElements(new TypeFilter<>(CtInvocation.class));
 
         // Iterate through all invocations
-        for(CtInvocation i : invocations){
+        for(CtInvocation<?> i : invocations){
             // Check if i is getInstance
             if(i.getExecutable().getSimpleName().equals("getInstance")){
                 // Get the methods argument (hashing algorithm)
-                CtExpression arg = (CtExpression) i.getArguments().get(0);
+                var args = i.getArguments();
+                if(args.isEmpty() || args == null) continue;
+                CtExpression<?> first = args.get(0);
 
                 // Check if arg is a String Literal of a bad hash alg
-                if(arg instanceof CtLiteral<?>){
-                    String algorithm = ((CtLiteral<?>) arg).getValue().toString();
+                if(first instanceof CtLiteral<?>){
+                    String algorithm = ((CtLiteral<?>) first).getValue().toString();
 
                     if(algorithm.equals("MD5") || algorithm.equals("SHA-1")){
                         // If the algorithm is one of the cryptographically broken hashing algorithms(MD5 or SHA-1), log it

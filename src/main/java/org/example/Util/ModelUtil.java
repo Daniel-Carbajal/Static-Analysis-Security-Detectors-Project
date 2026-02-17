@@ -59,6 +59,11 @@ public class ModelUtil{
 
         // Ignore syntax errors during parsing
         launcher.getEnvironment().setIgnoreSyntaxErrors(true);
+
+        launcher.getEnvironment().setNoClasspath(true);
+        launcher.getEnvironment().setIgnoreSyntaxErrors(true);
+        launcher.getEnvironment().setComplianceLevel(17);
+
     }
 
     /**

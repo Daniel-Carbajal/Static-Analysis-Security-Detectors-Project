@@ -3,8 +3,7 @@ package org.example.Pattern;
 // Importing necessary classes from the Spoon library and other utility classes.
 import org.example.Util.ModelUtil;
 import spoon.reflect.CtModel;
-import spoon.reflect.code.BinaryOperatorKind;
-import spoon.reflect.code.CtBinaryOperator;
+import spoon.reflect.code.*;
 import spoon.reflect.visitor.filter.TypeFilter;
 
 import java.util.List;
@@ -40,8 +39,10 @@ public class IncorrectStringComparison extends AbstractPattern {
             // Check if the operator is "==" or "!=" and if either operand is a string
             if(b.getKind() == BinaryOperatorKind.EQ || b.getKind() == BinaryOperatorKind.NE) {
                 // Check if either the left-hand operand or the right-hand operand is of type String
-                if (b.getLeftHandOperand().getType().getSimpleName().equals("String") ||
-                        b.getRightHandOperand().getType().getSimpleName().equals("String")) {
+                CtExpression<?> left = b.getLeftHandOperand();
+                CtExpression<?> right = b.getRightHandOperand();
+
+                if (isStringExpr(left) || isStringExpr(right)) {
                     // If it is an incorrect string comparison, add it to the 'elements' list
                     elements.add(new elementSchema(
                             logMessage,                         // Message indicating the issue.
@@ -53,5 +54,19 @@ public class IncorrectStringComparison extends AbstractPattern {
                 }
             }
         }
+    }
+
+    private boolean isStringExpr(CtExpression<?> expression){
+        if(expression == null) return false;
+
+        if(expression.getType() != null){
+            return expression.getType().getSimpleName().equals("String");
+        }
+
+        if(expression instanceof CtLiteral<?> lit){
+            return lit.getValue() instanceof String;
+        }
+
+        return false;
     }
 }

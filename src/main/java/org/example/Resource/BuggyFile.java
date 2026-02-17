@@ -75,6 +75,7 @@ public class BuggyFile {
         int e = 20;
     }
 
+    // Added the following 2 methods to test my custom security related detectors/rules
     public void method8(){
         String password = "password";
         password = "newPass";
