@@ -3,6 +3,11 @@ package org.example;
 import org.example.Pattern.*;
 import org.example.Util.ModelUtil;
 
+import java.io.FileNotFoundException;
+import java.io.IOException;
+import java.io.PrintStream;
+import java.io.PrintWriter;
+import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 
@@ -24,7 +29,7 @@ public class Main {
         // Define the path to the Java file to be analyzed -  it's under resources folder
         Path projectRoot = Paths.get("").toAbsolutePath();
         Path path = projectRoot.resolve(
-                Paths.get("C:","Users","danny","IdeaProjects","WebGoat","src")
+                Paths.get("C:","Users","Dan","IdeaProjects","WebGoat","src")
         );
 
         // Initialize the ModelUtil instance with the specified Java file
@@ -54,7 +59,13 @@ public class Main {
         // Apply analysis
         model.runAnalysis();
 
-        // Print results
-        model.print();
+        // Print results to log
+        try(PrintStream file = new PrintStream("log.txt")){
+            System.setOut(file);
+            model.print();
+        } catch (FileNotFoundException e){
+            System.err.println("File not found: " + e.getMessage());
+            e.printStackTrace();
+        }
     }
 }
