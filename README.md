@@ -46,7 +46,7 @@
                     <li><a href="https://github.com/WebGoat/WebGoat/blob/main/src/main/java/org/dummy/insecure/framework/VulnerableTaskHolder.java"> True Positive [66:75]</a>: The try block opens a new BufferedReader, also without try with resources, closing it in the try block, or closing it in a finnally block.</li>
                 </ol></li>
     </ul></li>
-    <li><h3>Hardcoded Password</h3><ul>
+    <li><h3>Hardcoded Password | From SonarQube Security-Related Rules</h3><ul>
             <li>Rule: Checks for sensitive variables/data being hardcoded as String literals</li>
             <li>Spoon AST Nodes: CtAssignment, CtVariableWrite, CtFieldWrite, CtLiteral</li>
             <li>Findings: <ol>
@@ -62,7 +62,7 @@
                     <li><a href="https://github.com/WebGoat/WebGoat/blob/main/src/main/java/org/owasp/webgoat/lessons/cryptography/SecureDefaultsAssignment.java"> False Positive [32:33]</a>: Similiar to the previous case, these two lines both are regulating inputs to make sure the strings are not null. It is typical to use "==" or "!=" for this.</li>
                 </ol></li>
     </ul></li>
-    <li><h3>Insecure Hash</h3><ul>
+    <li><h3>Insecure Hash | From SonarQube Security-Related Rules</h3><ul>
             <li>Rule: Checks for use of cracked/insecure hash algorithms</li>
             <li>Spoon AST Nodes: CtInvocation, CtExpression, CtLiteral</li>
             <li>Findings: <ol>
