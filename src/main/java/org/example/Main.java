@@ -37,6 +37,8 @@ public class Main {
         final FileNotClosed rule4 = new FileNotClosed(model);
         final DivisionByZero rule5 = new DivisionByZero(model);
         final IncorrectStringComparison rule6 = new IncorrectStringComparison(model);
+        final HardcodedPassword rule7 = new HardcodedPassword(model);
+        final InsecureHash rule8 = new InsecureHash(model);
 
 
         // Apply the rule to the parsed Java file
@@ -46,6 +48,8 @@ public class Main {
         model.addRuleToAnalyze(rule4);
         model.addRuleToAnalyze(rule5);
         model.addRuleToAnalyze(rule6);
+        model.addRuleToAnalyze(rule7);
+        model.addRuleToAnalyze(rule8);
 
         // Apply analysis
         model.runAnalysis();

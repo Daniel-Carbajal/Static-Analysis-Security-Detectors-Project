@@ -2,6 +2,8 @@ package org.example.Resource;
 import java.io.FileNotFoundException;
 import java.io.FileReader;
 import java.io.IOException;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
 
 public class BuggyFile {
 
@@ -71,5 +73,19 @@ public class BuggyFile {
         int d = 10;
         System.out.println(b);
         int e = 20;
+    }
+
+    public void method8(){
+        String password = "password";
+        password = "newPass";
+    }
+
+    public void method9(){
+        try {
+            MessageDigest md1 = MessageDigest.getInstance("MD5");
+            MessageDigest md2 = MessageDigest.getInstance("SHA-1");
+        } catch (NoSuchAlgorithmException e) {
+            e.printStackTrace();
+        }
     }
 }
