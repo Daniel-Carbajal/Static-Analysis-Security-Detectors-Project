@@ -1,0 +1,83 @@
+Detected: Empty Catch Block at Line[93:95] in class ResetLinkAssignmentForgotPassword.java
+Detected: Empty Catch Block at Line[48:50] in class SqlInjectionLesson5.java
+Detected: Empty Catch Block at Line[112:114] in class JWTToken.java
+Detected: Empty Method Block at Line[15:15] in class Initializable.java
+Detected: Empty Method Block at Line[52:56] in class UserInterceptor.java
+Detected: Empty Method Block at Line[23:23] in class Assignment1Test.java
+Detected: Empty Method Block at Line[29:31] in class InsecureLoginTask.java
+Detected: File Not Closed at Line[46:52] in class Salaries.java
+Detected: File Not Closed at Line[66:75] in class VulnerableTaskHolder.java
+Detected: Incorrect String Comparison at Line[162:162] in class LabelAndHintIntegrationTest.java
+Detected: Incorrect String Comparison at Line[27:27] in class Authentication.java
+Detected: Incorrect String Comparison at Line[36:36] in class OpenRedirectLessonPage.java
+Detected: Incorrect String Comparison at Line[114:114] in class CourseConfiguration.java
+Detected: Incorrect String Comparison at Line[138:138] in class AsciiDoctorTemplateResolver.java
+Detected: Incorrect String Comparison at Line[42:42] in class UserInterceptor.java
+Detected: Incorrect String Comparison at Line[32:32] in class NetworkDummy.java
+Detected: Incorrect String Comparison at Line[117:117] in class CryptoUtil.java
+Detected: Incorrect String Comparison at Line[117:117] in class CryptoUtil.java
+Detected: Incorrect String Comparison at Line[35:35] in class EncodingAssignment.java
+Detected: Incorrect String Comparison at Line[51:51] in class EncodingAssignment.java
+Detected: Incorrect String Comparison at Line[52:52] in class EncodingAssignment.java
+Detected: Incorrect String Comparison at Line[53:53] in class EncodingAssignment.java
+Detected: Incorrect String Comparison at Line[35:35] in class HashingAssignment.java
+Detected: Incorrect String Comparison at Line[54:54] in class HashingAssignment.java
+Detected: Incorrect String Comparison at Line[73:73] in class HashingAssignment.java
+Detected: Incorrect String Comparison at Line[73:73] in class HashingAssignment.java
+Detected: Incorrect String Comparison at Line[32:32] in class SecureDefaultsAssignment.java
+Detected: Incorrect String Comparison at Line[33:33] in class SecureDefaultsAssignment.java
+Detected: Incorrect String Comparison at Line[43:43] in class SigningAssignment.java
+Detected: Incorrect String Comparison at Line[25:25] in class XOREncodingAssignment.java
+Detected: Incorrect String Comparison at Line[82:82] in class CSRFFeedback.java
+Detected: Incorrect String Comparison at Line[92:92] in class ForgedReviews.java
+Detected: Incorrect String Comparison at Line[96:96] in class ForgedReviews.java
+Detected: Incorrect String Comparison at Line[36:36] in class HttpBasicsInterceptRequest.java
+Detected: Incorrect String Comparison at Line[52:52] in class IDOREditOtherProfile.java
+Detected: Incorrect String Comparison at Line[88:88] in class IDOREditOtherProfile.java
+Detected: Incorrect String Comparison at Line[49:49] in class IDORViewOtherProfile.java
+Detected: Incorrect String Comparison at Line[54:54] in class IDORViewOtherProfile.java
+Detected: Incorrect String Comparison at Line[87:87] in class JWTHeaderKIDEndpoint.java
+Detected: Incorrect String Comparison at Line[87:87] in class JWTRefreshEndpoint.java
+Detected: Incorrect String Comparison at Line[113:113] in class JWTRefreshEndpoint.java
+Detected: Incorrect String Comparison at Line[129:129] in class JWTRefreshEndpoint.java
+Detected: Incorrect String Comparison at Line[129:129] in class JWTRefreshEndpoint.java
+Detected: Incorrect String Comparison at Line[34:34] in class OpenRedirectMitigationCheck.java
+Detected: Incorrect String Comparison at Line[47:47] in class OpenRedirectMitigationCheck.java
+Detected: Incorrect String Comparison at Line[33:33] in class OpenRedirectTask1.java
+Detected: Incorrect String Comparison at Line[42:42] in class OpenRedirectTask1.java
+Detected: Incorrect String Comparison at Line[34:34] in class OpenRedirectTask2.java
+Detected: Incorrect String Comparison at Line[46:46] in class OpenRedirectTask2.java
+Detected: Incorrect String Comparison at Line[38:38] in class OpenRedirectTask3.java
+Detected: Incorrect String Comparison at Line[59:59] in class OpenRedirectTask3.java
+Detected: Incorrect String Comparison at Line[63:63] in class OpenRedirectTask3.java
+Detected: Incorrect String Comparison at Line[44:44] in class OpenRedirectTask4.java
+Detected: Incorrect String Comparison at Line[82:82] in class OpenRedirectTask4.java
+Detected: Incorrect String Comparison at Line[84:84] in class OpenRedirectTask4.java
+Detected: Incorrect String Comparison at Line[84:84] in class OpenRedirectTask4.java
+Detected: Incorrect String Comparison at Line[46:46] in class QuestionsAssignment.java
+Detected: Incorrect String Comparison at Line[43:43] in class ProfileUploadFix.java
+Detected: Incorrect String Comparison at Line[63:63] in class ActuatorExposureTask.java
+Detected: Incorrect String Comparison at Line[48:48] in class ConfigHardeningTask.java
+Detected: Incorrect String Comparison at Line[50:50] in class ConfigHardeningTask.java
+Detected: Incorrect String Comparison at Line[73:73] in class VerboseErrorTask.java
+Detected: Incorrect String Comparison at Line[21:21] in class EncDec.java
+Detected: Incorrect String Comparison at Line[32:32] in class EncDec.java
+Detected: Incorrect String Comparison at Line[24:24] in class CrossSiteScriptingLesson1.java
+Detected: Incorrect String Comparison at Line[58:58] in class ContentTypeAssignment.java
+Detected: Incorrect String Comparison at Line[70:70] in class VulnerableTaskHolder.java
+Detected: Hard Coded Sensitive Data as String literal at Line[27:27] in class RegistrationUITest.java
+Detected: Hard Coded Sensitive Data as String literal at Line[43:43] in class RegistrationUITest.java
+Detected: Hard Coded Sensitive Data as String literal at Line[29:29] in class JwtUITest.java
+Detected: Hard Coded Sensitive Data as String literal at Line[59:60] in class DeserializeTest.java
+Detected: Hard Coded Sensitive Data as String literal at Line[73:74] in class DeserializeTest.java
+Detected: Hard Coded Sensitive Data as String literal at Line[87:88] in class DeserializeTest.java
+Detected: Hard Coded Sensitive Data as String literal at Line[35:35] in class JWTHeaderKIDEndpointTest.java
+Detected: Hard Coded Sensitive Data as String literal at Line[54:55] in class JWTRefreshEndpointTest.java
+Detected: Hard Coded Sensitive Data as String literal at Line[100:101] in class JWTRefreshEndpointTest.java
+Detected: Hard Coded Sensitive Data as String literal at Line[112:113] in class JWTRefreshEndpointTest.java
+Detected: Hard Coded Sensitive Data as String literal at Line[26:26] in class TokenTest.java
+Detected: Hard Coded Sensitive Data as String literal at Line[53:53] in class SpoofCookieAssignmentTest.java
+Detected: Hard Coded Sensitive Data as String literal at Line[42:42] in class SqlInjectionLesson6b.java
+Detected: Hard Coded Sensitive Data as String literal at Line[31:31] in class UserServiceTest.java
+Detected: Hard Coded Sensitive Data as String literal at Line[54:54] in class UserServiceTest.java
+Detected: Insecure Hash Algorithm used at Line[39:39] in class HashingAssignment.java
