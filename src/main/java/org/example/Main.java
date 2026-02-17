@@ -24,7 +24,7 @@ public class Main {
         // Define the path to the Java file to be analyzed -  it's under resources folder
         Path projectRoot = Paths.get("").toAbsolutePath();
         Path path = projectRoot.resolve(
-                Paths.get("src","main","java","org","example","Resource","BuggyFile.java")
+                Paths.get("C:","Users","danny","IdeaProjects","WebGoat","src")
         );
 
         // Initialize the ModelUtil instance with the specified Java file
