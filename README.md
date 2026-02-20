@@ -1,6 +1,5 @@
 [![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/RPWZOM_h)
 <h1>Assignment 3 Write Up</h1>
-<h4>Name: Daniel Carbajal</h4>
 
 <h2>Description</h2>
 <h5>🛡 My Contribution</h5>
