@@ -1,7 +1,24 @@
 [![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/RPWZOM_h)
 <h1>Assignment 3 Write Up</h1>
 <h4>Name: Daniel Carbajal</h4>
-<h4>ID: 2140647</h4>
+
+<h2>Description</h2>
+<h5>🛡 My Contribution</h5>
+<p>
+This project was completed as part of a static analysis assignment using the Spoon AST framework for Java.
+The base analysis framework and infrastructure were provided.
+The code I personally designed and implemented includes:</p>
+<ul>
+    <li>All detectors in the Pattern/ directory</li>
+    <li>The logic in main.java to register and execute my detectors</li>
+    <li>Two original, security-focused detection rules in Pattern/ directory (Hardcoded Passwords and Insecure Hash)</li>
+</ul><br>
+
+<h3>Security-Focused Static Analysis Rules I Designed</h3>
+<h4>Hardcoded Credential / Secret Detector</h4>
+
+<h4>Weak or Insecure Hash Algorithm Use</h4>
+
 <h2>Rules and Findings in WebGoat</h2>
 <ol>
     <li><h3>Always True</h3>
