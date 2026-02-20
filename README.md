@@ -8,13 +8,13 @@ This project was completed as part of a static analysis assignment using the Spo
 The base analysis framework and infrastructure were provided.
 The code I personally designed and implemented includes:</p>
 <ul>
-    <li>All detectors in the Pattern/ directory</li>
+    <li>All detectors in the Pattern/ directory (Excluding AbstractPattern.java, EmptyMethod.java, and EmptyCatch.java)</li>
     <li>The logic in main.java to register and execute my detectors</li>
     <li>Two original, security-focused detection rules in Pattern/ directory (Hardcoded Passwords and Insecure Hash)</li>
 </ul>
 
 <h3>Security-Focused Static Analysis Rules I Designed</h3>
-<h4>1️⃣Hardcoded Credential / Secret Detector</h4>
+<h4>1️⃣<a href="https://github.com/Daniel-Carbajal/Static-Analysis-Security-Detectors/blob/main/src/main/java/org/example/Pattern/HardcodedPassword.java">Hardcoded Credential / Secret Detector</a></h4>
 <strong>Purpose:</strong>
 <p>Detects hardcoded sensitive values (e.g., API keys, passwords, tokens) embedded directly in source code.</p>
 <strong>Why this matters?:</strong>
@@ -25,7 +25,7 @@ The code I personally designed and implemented includes:</p>
     <li>Violates secure configuration best practices (OWASP)</li>
 </ul>
 
-<h4>2️⃣Weak or Insecure Hash Algorithm Use</h4>
+<h4>2️⃣<a href="https://github.com/Daniel-Carbajal/Static-Analysis-Security-Detectors/blob/main/src/main/java/org/example/Pattern/InsecureHash.java">Weak or Insecure Hash Algorithm Use</a></h4>
 <strong>Purpose:</strong>
 <p>Identifies usage of cryptographically broken or weak hashing algorithms such as MD5 and SHA-1</p>
 <strong>Why this matters?:</strong>
@@ -53,9 +53,9 @@ The code I personally designed and implemented includes:</p>
     <li>Contribute to secure development processes</li>
 </ul>
 
-<h2>📊Rules and Findings in WebGoat</h2>
+<h2>📊Rules and Findings in <a href="https://github.com/WebGoat/WebGoat">WebGoat</a></h2>
 <ol>
-    <li><h3>Always True</h3>
+    <li><h3><a href="https://github.com/Daniel-Carbajal/Static-Analysis-Security-Detectors/blob/main/src/main/java/org/example/Pattern/AlwaysTrue.java">Always True</a></h3>
         <ul>
             <li>Rule: Checks for conditions that always equal true</li>
             <li>Spoon AST Nodes: CtIf</li>
@@ -65,7 +65,7 @@ The code I personally designed and implemented includes:</p>
                     <li>Not Detected in WebGoat</li>
                 </ol></li>
     </ul></li>
-    <li><h3>Division By Zero</h3><ul>
+    <li><h3><a href="https://github.com/Daniel-Carbajal/Static-Analysis-Security-Detectors/blob/main/src/main/java/org/example/Pattern/DivisionByZero.java">Division By Zero</a></h3><ul>
             <li>Rule: Checks for operations that divide by a value of 0</li>
             <li>Spoon AST Nodes: CtBinaryOperator, CtExpression</li>
             <li>Findings: <ol>
@@ -89,7 +89,7 @@ The code I personally designed and implemented includes:</p>
                     <li><a href="https://github.com/WebGoat/WebGoat/blob/main/src/test/java/org/owasp/webgoat/lessons/challenges/Assignment1Test.java"> False Positive [23:23]</a>: This is a before each meant to set up the testing environment before each test. Empty methods in test code could be placeholders, and does not necessarily mean the production code raises any functionality issues.</li>
                 </ol></li>
     </ul></li>
-    <li><h3>FileNotClosed</h3><ul>
+    <li><h3><a href="https://github.com/Daniel-Carbajal/Static-Analysis-Security-Detectors/blob/main/src/main/java/org/example/Pattern/FileNotClosed.java">FileNotClosed</a></h3><ul>
             <li>Rule: Checks for files that have been opened, and not closed (resource leak)</li>
             <li>Spoon AST Nodes: CtTry, CtConstructorCall, CtInvocation</li>
             <li>Findings: <ol>
@@ -97,7 +97,7 @@ The code I personally designed and implemented includes:</p>
                     <li><a href="https://github.com/WebGoat/WebGoat/blob/main/src/main/java/org/dummy/insecure/framework/VulnerableTaskHolder.java"> True Positive [66:75]</a>: The try block opens a new BufferedReader, also without try with resources, closing it in the try block, or closing it in a finnally block.</li>
                 </ol></li>
     </ul></li>
-    <li><h3>Hardcoded Password | From SonarQube Security-Related Rules</h3><ul>
+    <li><h3><a href="https://github.com/Daniel-Carbajal/Static-Analysis-Security-Detectors/blob/main/src/main/java/org/example/Pattern/HardcodedPassword.java">Hardcoded Password</a> | From SonarQube Security-Related Rules</h3><ul>
             <li>Rule: Checks for sensitive variables/data being hardcoded as String literals</li>
             <li>Spoon AST Nodes: CtAssignment, CtVariableWrite, CtFieldWrite, CtLiteral</li>
             <li>Findings: <ol>
@@ -105,7 +105,7 @@ The code I personally designed and implemented includes:</p>
                     <li><a href="https://github.com/WebGoat/WebGoat/blob/main/src/main/java/org/owasp/webgoat/lessons/sqlinjection/advanced/SqlInjectionLesson6b.java"> True Positive [42:42]</a>: In this line, the password variable is explicitly assigned the value "dave" as a String literal. This is a security vulnerability. If access to source code is acquired, this password can be found.</li>
                 </ol></li>
     </ul></li>
-    <li><h3>Incorrect String Comparison</h3><ul>
+    <li><h3><a href="https://github.com/Daniel-Carbajal/Static-Analysis-Security-Detectors/blob/main/src/main/java/org/example/Pattern/IncorrectStringComparison.java">Incorrect String Comparison</a></h3><ul>
             <li>Rule: Checks for String comparisons that incorrectly use "==" or "!="</li>
             <li>Spoon AST Nodes: CtBinaryOperator,CtExpression, CtLiteral</li>
             <li>Findings: <ol>
@@ -113,7 +113,7 @@ The code I personally designed and implemented includes:</p>
                     <li><a href="https://github.com/WebGoat/WebGoat/blob/main/src/main/java/org/owasp/webgoat/lessons/cryptography/SecureDefaultsAssignment.java"> False Positive [32:33]</a>: Similiar to the previous case, these two lines both are regulating inputs to make sure the strings are not null. It is typical to use "==" or "!=" for this.</li>
                 </ol></li>
     </ul></li>
-    <li><h3>Insecure Hash | From SonarQube Security-Related Rules</h3><ul>
+    <li><h3><a href="https://github.com/Daniel-Carbajal/Static-Analysis-Security-Detectors/blob/main/src/main/java/org/example/Pattern/InsecureHash.java">Insecure Hash</a> | From SonarQube Security-Related Rules</h3><ul>
             <li>Rule: Checks for use of cracked/insecure hash algorithms</li>
             <li>Spoon AST Nodes: CtInvocation, CtExpression, CtLiteral</li>
             <li>Findings: <ol>
