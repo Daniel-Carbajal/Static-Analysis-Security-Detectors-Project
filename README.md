@@ -15,6 +15,7 @@ The code I personally designed and implemented includes:</p>
 </ul>
 
 <h3>Security-Focused Static Analysis Rules I Designed</h3>
+<h4>1️⃣Hardcoded Credential / Secret Detector</h4>
 <strong>Purpose:</strong>
 <p>Detects hardcoded sensitive values (e.g., API keys, passwords, tokens) embedded directly in source code.</p>
 <strong>Why this matters?:</strong>
@@ -25,7 +26,7 @@ The code I personally designed and implemented includes:</p>
     <li>Violates secure configuration best practices (OWASP)</li>
 </ul>
 
-<h4>Hardcoded Credential / Secret Detector</h4>
+<h4>2️⃣Weak or Insecure Hash Algorithm Use</h4>
 <strong>Purpose:</strong>
 <p>Identifies usage of cryptographically broken or weak hashing algorithms such as MD5 and SHA-1</p>
 <strong>Why this matters?:</strong>
@@ -36,9 +37,24 @@ The code I personally designed and implemented includes:</p>
     <li>Are explicitly discouraged by modern security standards (e.g., OWASP, NIST)</li>
 </ul>
 
-<h4>Weak or Insecure Hash Algorithm Use</h4>
+<h2>Summary</h2>
+<p>From running these detectors on real-repositories to evaulate real-world impact, findings revealed:</p>
+<ul>
+    <li>instances of hardcoded values in source file</li>
+    <li>uses of deprecated hash algorithms</li>
+    <li>potential further vulnerabilities as results of these</li>
+</ul>
+<strong>What the findings mean?</strong>
+<p>These findings (in full below) demonstrate how static analysis can proactively identify security risks and that developers often unintentionally introduce insecure patterns.</p>
+<p>💡This assignment demonstrates the ability to: </p>
+<ul>
+    <li>Think defensively about insecure coding practices</li>
+    <li>Translate security policies into automated detection logic</li>
+    <li>Perform static code analysis on real-world codebases</li>
+    <li>Contribute to secure development processes</li>
+</ul>
 
-<h2>Rules and Findings in WebGoat</h2>
+<h2>📊Rules and Findings in WebGoat</h2>
 <ol>
     <li><h3>Always True</h3>
         <ul>
