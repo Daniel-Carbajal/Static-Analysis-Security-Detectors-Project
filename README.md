@@ -12,10 +12,29 @@ The code I personally designed and implemented includes:</p>
     <li>All detectors in the Pattern/ directory</li>
     <li>The logic in main.java to register and execute my detectors</li>
     <li>Two original, security-focused detection rules in Pattern/ directory (Hardcoded Passwords and Insecure Hash)</li>
-</ul><br>
+</ul>
 
 <h3>Security-Focused Static Analysis Rules I Designed</h3>
+<strong>Purpose:</strong>
+<p>Detects hardcoded sensitive values (e.g., API keys, passwords, tokens) embedded directly in source code.</p>
+<strong>Why this matters?:</strong>
+<p>Hardcoded secrets</p>
+<ul>
+    <li>Can be extracted directly from source code</li>
+    <li>increased risk of credential leakage</li>
+    <li>Violates secure configuration best practices (OWASP)</li>
+</ul>
+
 <h4>Hardcoded Credential / Secret Detector</h4>
+<strong>Purpose:</strong>
+<p>Identifies usage of cryptographically broken or weak hashing algorithms such as MD5 and SHA-1</p>
+<strong>Why this matters?:</strong>
+<p>Weak hash algorithms</p>
+<ul>
+    <li>Are vulnerable to collision attacks</li>
+    <li>Can enable password cracking</li>
+    <li>Are explicitly discouraged by modern security standards (e.g., OWASP, NIST)</li>
+</ul>
 
 <h4>Weak or Insecure Hash Algorithm Use</h4>
 
