@@ -1,4 +1,6 @@
 <h1>Assignment 3 Write Up</h1>
+<h4>Author: Daniel Carbajal</h4>
+<h4>Course: SE333-Software Testing and Quality Assurance</h4>
 
 <h2>Description</h2>
 <h5>🛡 My Contribution</h5>
